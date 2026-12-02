@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rotonda — A World of Flavour | 5-Star Fine Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg">
+    <div class="glow glow-gold"></div>
+    <div class="glow glow-amber"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Top Luxury Navigation -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">◎</span>
+      <span class="brand-name">Rotonda</span>
+    </a>
+
+    <nav class="nav-links">
+      <button class="nav-btn active" data-section="menu">MENU</button>
+      <button class="nav-btn" data-modal="aboutModal">ABOUT</button>
+      <button class="nav-btn" data-modal="helpModal">HELP</button>
+      <button class="nav-btn" data-modal="contactModal">CONTACT</button>
+    </nav>
+
+    <button class="order-pill" id="openCartBtn">
+      <span>ORDER</span>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Main Hero & Interactive Rotating Table -->
+  <main class="hero-stage">
+    <!-- Giant Editorial Background Typography -->
+    <div class="hero-headline">
+      <p class="hero-subtitle">A world of</p>
+      <h1 class="hero-title">FLAVOUR</h1>
+    </div>
+
+    <!-- Left Glassmorphic Dish Details Card -->
+    <aside class="dish-card" id="dishCard">
+      <div class="dish-meta">
+        <span class="dish-index" id="dishIndex">01 / 06</span>
+        <span class="meta-line"></span>
+        <span class="dish-category" id="dishCategory">SIGNATURE GRILL</span>
+      </div>
+
+      <h2 class="dish-name" id="dishName">The Ember Burger</h2>
+      <p class="dish-desc" id="dishDesc">
+        Char-grilled artisan patty seared over oak embers, molten aged cheddar, caramelized shallots, and smoked truffle aioli on a toasted brioche bun with rosemary fries.
+      </p>
+
+      <div class="dish-specs">
+        <span id="dishTime">⏱ 20 Mins</span>
+        <span id="dishCal">🔥 680 kcal</span>
+        <span id="dishChef">★ Chef's Special</span>
+      </div>
+
+      <div class="dish-footer">
+        <div class="price-box">
+          <span class="price-label">PRICE</span>
+          <span class="dish-price" id="dishPrice">₹1,450</span>
+        </div>
+        <button class="add-order-btn" id="addToOrderBtn">
+          ADD TO ORDER <span>→</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Extra-Large 3D Marble Lazy Susan Table -->
+    <section class="table-viewport" id="tableViewport" title="Drag with mouse or scroll wheel to spin the table">
+      <div class="table-pedestal"></div>
+      <div class="table-shadow"></div>
+
+      <div class="lazy-susan-wrapper">
+        <div class="marble-table" id="marbleTable">
+          <div class="table-gold-rim"></div>
+          <div class="table-inner-ring"></div>
+          <div class="table-center-plate">
+            <span>ROTONDA</span>
+            <small>ASIF PATEL • EST. 2026</small>
+          </div>
+          <!-- Dishes injected dynamically by JS -->
+          <div class="dishes-orbit" id="dishesOrbit"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Right Table Controls -->
+    <div class="table-controls">
+      <span class="drag-hint">SPIN THE TABLE • DRAG OR SCROLL</span>
+      <div class="control-buttons">
+        <button class="arrow-btn" id="prevDishBtn" aria-label="Previous Dish">‹</button>
+        <div class="dots-indicator" id="dotsIndicator"></div>
+        <button class="arrow-btn" id="nextDishBtn" aria-label="Next Dish">›</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ABOUT MODAL -->
+  <div class="modal-backdrop" id="aboutModal">
+    <div class="modal-box">
+      <button class="close-modal" data-close>&times;</button>
+      <span class="modal-tag">OUR HERITAGE</span>
+      <h3>Five-Star Culinary Craftsmanship</h3>
+      <p>
+        Rotonda ek modern luxury fine-dining destination hai jahan har dish ek artistic experience hai. Founded &amp; managed by <strong>Asif Patel</strong>, humare Michelin-trained chefs fresh ingredients aur slow-fire techniques ka use karke world-class flavours tayar karte hain.
+      </p>
+      <div class="modal-grid">
+        <div class="info-tile">
+          <strong>100% Artisan</strong>
+          <span>Handcrafted sauces &amp; fresh daily produce</span>
+        </div>
+        <div class="info-tile">
+          <strong>Private Dining</strong>
+          <span>Royal velvet lounges &amp; rooftop skyline seating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP / GUEST GUIDE MODAL -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-box">
+      <button class="close-modal" data-close>&times;</button>
+      <span class="modal-tag">CONCIERGE &amp; HELP</span>
+      <h3>How to Explore &amp; Order</h3>
+      <ul class="help-list">
+        <li><strong>Spin the Table:</strong> Mouse se table ko pakad kar drag karein ya scroll wheel ghumayein.</li>
+        <li><strong>Inspect Any Dish:</strong> Table par kisi bhi plate par click karein — wo dish front me aa jayegi aur left card par uski puri details aur cost dikhegi.</li>
+        <li><strong>Instant Table Order:</strong> "Add to Order" par click karke apna gourmet meal cart me add karein.</li>
+        <li><strong>Direct Concierge:</strong> Help ya VIP booking ke liye Asif Patel se <strong>7498889295</strong> ya <strong>asifpatel0163@gmail.com</strong> par sampark karein.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONTACT & RESERVATION MODAL -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal-box">
+      <button class="close-modal" data-close>&times;</button>
+      <span class="modal-tag">RESERVATIONS &amp; CONTACT</span>
+      <h3>Book Your Royal Table</h3>
+      <p>
+        <strong>Host:</strong> Asif Patel &bull; <strong>Phone:</strong> +91 7498889295 &bull; <strong>Email:</strong> asifpatel0163@gmail.com<br />
+        VIP Lounge, Fine Dining Boulevard • Open Daily: 12:00 PM – 12:30 AM
+      </p>
+      <form class="booking-form" id="bookingForm">
+        <input type="text" placeholder="Your Full Name" required />
+        <input type="tel" placeholder="Phone Number (e.g. 7498889295)" required />
+        <div class="form-row">
+          <input type="date" required />
+          <select required>
+            <option value="">Guests</option>
+            <option>2 Guests</option>
+            <option>4 Guests</option>
+            <option>6 Guests</option>
+            <option>VIP Private Table (10+)</option>
+          </select>
+        </div>
+        <button type="submit" class="add-order-btn full-width">CONFIRM RESERVATION</button>
+      </form>
+      <p class="form-success" id="bookingSuccess"></p>
+    </div>
+  </div>
+
+  <!-- ORDER CART DRAWER -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Fine Dining Order</h3>
+      <button class="close-modal" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Aapki plate abhi khali hai. Table se koi dish select karein.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total Amount (Incl. GST)</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button class="add-order-btn full-width" id="checkoutBtn">PLACE ROYAL ORDER</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Added to your order</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
